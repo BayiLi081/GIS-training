@@ -37,3 +37,4 @@ output/
 # Share the fictional SDP teaching fixture and its companion script.
 !data/sdp/facilities_raw.geojson
 !qgis_py/sdp_cleaning_demo.py
+!qgis_py/build_choropleth.ipynb

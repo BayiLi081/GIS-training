@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Singapore transit sample</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    body {
+      max-width: 76rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+      font-family: "Segoe UI", sans-serif;
+      line-height: 1.5;
+      color: #173441;
+    }
+    h1 { margin-bottom: 0; }
+    p { margin: 0.5rem 0 1rem; }
+    #map { height: 65vh; min-height: 18rem; }
+    footer { font-size: 0.9rem; }
+    a { color: #005b65; }
+  </style>
+</head>
+<body>
+  <!-- Page layout: the same heading, instructions and map container as the three-file version. -->
+  <main>
+    <h1>Singapore transit sample</h1>
+    <p>Use the Bus and Rail checkboxes to choose a mode. Click a circle to see the recorded name.</p>
+    <div id="map" aria-label="Map of Singapore bus and rail records"></div>
+  </main>
+  <footer>
+    <p>These 83 bus and 69 rail points are records in the course sample.
+      An area without points may still have transit service.
+      Source: Lan et al. (2022), <a href="https://github.com/BlueSkyLT/siteselect_sg">Land &amp; Transport Singapore</a>.</p>
+  </footer>
+
+  <!-- Data: this block holds the features from stops.geojson. Coordinates are longitude, latitude. -->
+  <script type="application/json" id="stops-data">
+  {
+    "type": "FeatureCollection",
+    "features": [
+      {"type": "Feature", "properties": {"name": "Opp Blk 646", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.9066246, 1.330853]}},
+      {"type": "Feature", "properties": {"name": "Opp Blk 1", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.875153, 1.351491]}},
+      {"type": "Feature", "properties": {"name": "Blk 323B", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.893046, 1.3920968]}},
+      {"type": "Feature", "properties": {"name": "Blk 82", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8562946, 1.323438]}},
+      {"type": "Feature", "properties": {"name": "Opp Bugis Junction", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8551629, 1.3000755]}},
+      {"type": "Feature", "properties": {"name": "Blk 79", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8287512, 1.2906189]}},
+      {"type": "Feature", "properties": {"name": "Grange Residences", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.823332, 1.3040652]}},
+      {"type": "Feature", "properties": {"name": "Blk 55", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8340212, 1.2848312]}},
+      {"type": "Feature", "properties": {"name": "Blk 637", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.9036644, 1.3307822]}},
+      {"type": "Feature", "properties": {"name": "Opp Mandarin Orchard", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8369084, 1.30238]}},
+      {"type": "Feature", "properties": {"name": "Macdonald Hse/Orchard Rd", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8463008, 1.2990234]}},
+      {"type": "Feature", "properties": {"name": "Prudential Twr", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8499393, 1.2824972]}},
+      {"type": "Feature", "properties": {"name": "Opp Blk 48", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.825592, 1.28907]}},
+      {"type": "Feature", "properties": {"name": "Opp Blk 120", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8224498, 1.282279]}},
+      {"type": "Feature", "properties": {"name": "Redhill (EW18)", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8167982, 1.2896415]}},
+      {"type": "Feature", "properties": {"name": "Eunos", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.9028883, 1.3197342]}},
+      {"type": "Feature", "properties": {"name": "Tanah Merah", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.9464897, 1.3272444]}},
+      {"type": "Feature", "properties": {"name": "Tai Seng", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8877164, 1.3358756]}},
+      {"type": "Feature", "properties": {"name": "Haw Par Villa MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7819799, 1.283106]}},
+      {"type": "Feature", "properties": {"name": "Kovan", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8851627, 1.360175]}},
+      {"type": "Feature", "properties": {"name": "Choa Chu Kang MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7443409, 1.3853617]}},
+      {"type": "Feature", "properties": {"name": "Kranji", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7620278, 1.4252268]}},
+      {"type": "Feature", "properties": {"name": "Commonwealth", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7983157, 1.3023957]}},
+      {"type": "Feature", "properties": {"name": "Sixth Avenue", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7972016, 1.3311776]}},
+      {"type": "Feature", "properties": {"name": "Bartley", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8796386, 1.3428695]}},
+      {"type": "Feature", "properties": {"name": "Blk 131", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8435849, 1.3379209]}},
+      {"type": "Feature", "properties": {"name": "Opp Blk 73", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8512936, 1.3339868]}},
+      {"type": "Feature", "properties": {"name": "Aft Tomlinson Rd", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8257896, 1.3061025]}},
+      {"type": "Feature", "properties": {"name": "Opp Century Sq", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.9439274, 1.3515725]}},
+      {"type": "Feature", "properties": {"name": "Blk 147", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.942085, 1.348753]}},
+      {"type": "Feature", "properties": {"name": "Woodleigh", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8707373, 1.3391274]}},
+      {"type": "Feature", "properties": {"name": "Blk 2B", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.833493, 1.2867067]}},
+      {"type": "Feature", "properties": {"name": "Blk 365", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.7697136, 1.3120091]}},
+      {"type": "Feature", "properties": {"name": "Beauty World", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7757466, 1.3415532]}},
+      {"type": "Feature", "properties": {"name": "Blk 790", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.834297, 1.419683]}},
+      {"type": "Feature", "properties": {"name": "Eunos Stn/ Int", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.9023173, 1.3187807]}},
+      {"type": "Feature", "properties": {"name": "Blk 238", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.868225, 1.353553]}},
+      {"type": "Feature", "properties": {"name": "Blk 56", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.84993, 1.337024]}},
+      {"type": "Feature", "properties": {"name": "Yishun", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8378321, 1.4299915]}},
+      {"type": "Feature", "properties": {"name": "Blk 14 Mkt/FC", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.895592, 1.315698]}},
+      {"type": "Feature", "properties": {"name": "Aft Katong PO", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8965903, 1.3037737]}},
+      {"type": "Feature", "properties": {"name": "Paya Lebar Stn Exit B", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.89212, 1.318602]}},
+      {"type": "Feature", "properties": {"name": "Bef Katong PO", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8965207, 1.3046177]}},
+      {"type": "Feature", "properties": {"name": "Singapore-Johore Express Terminal", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8567355, 1.303537]}},
+      {"type": "Feature", "properties": {"name": "One Raffles Quay", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.85145, 1.28112]}},
+      {"type": "Feature", "properties": {"name": "Aft Capital Tower/Robinson Rd", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.84815, 1.277935]}},
+      {"type": "Feature", "properties": {"name": "Bedok Resvr Stn Exit A", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.93309, 1.336601]}},
+      {"type": "Feature", "properties": {"name": "Orchard Boulevard", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8324375, 1.3024846]}},
+      {"type": "Feature", "properties": {"name": "Opp Blk 241", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8974114, 1.3906802]}},
+      {"type": "Feature", "properties": {"name": "Aft City Hall Stn Exit B", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8512822, 1.2921335]}},
+      {"type": "Feature", "properties": {"name": "Opp Hong Lim Pk", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8454782, 1.2870308]}},
+      {"type": "Feature", "properties": {"name": "Opp Blk 28", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.809357, 1.285928]}},
+      {"type": "Feature", "properties": {"name": "Changi Airport PTB1", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.9895425, 1.3612573]}},
+      {"type": "Feature", "properties": {"name": "Opp Our Tampines Hub", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.9416769, 1.3529862]}},
+      {"type": "Feature", "properties": {"name": "Opp Aljunied Stn", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.881683, 1.316217]}},
+      {"type": "Feature", "properties": {"name": "Little India Stn Exit A", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8493213, 1.305846]}},
+      {"type": "Feature", "properties": {"name": "Lavender Stn Exit A/ICA", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.863206, 1.3075138]}},
+      {"type": "Feature", "properties": {"name": "Opp Novena Ch", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8417808, 1.3212382]}},
+      {"type": "Feature", "properties": {"name": "Orchard Stn/Tang Plaza", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8328461, 1.3045527]}},
+      {"type": "Feature", "properties": {"name": "Braddell MRT", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8470762, 1.3405397]}},
+      {"type": "Feature", "properties": {"name": "Hillview", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7670744, 1.3622225]}},
+      {"type": "Feature", "properties": {"name": "Chinese Garden", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7325924, 1.3424249]}},
+      {"type": "Feature", "properties": {"name": "Kallang", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8713507, 1.3114784]}},
+      {"type": "Feature", "properties": {"name": "Paya Lebar", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8931436, 1.3181607]}},
+      {"type": "Feature", "properties": {"name": "Mattar MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8833045, 1.3268461]}},
+      {"type": "Feature", "properties": {"name": "Tampines", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.9432925, 1.3544129]}},
+      {"type": "Feature", "properties": {"name": "Tampines East MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.9554664, 1.35625]}},
+      {"type": "Feature", "properties": {"name": "Dover", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7786068, 1.3113926]}},
+      {"type": "Feature", "properties": {"name": "Kent Ridge MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7844513, 1.2935861]}},
+      {"type": "Feature", "properties": {"name": "King Albert Park MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7831926, 1.3356884]}},
+      {"type": "Feature", "properties": {"name": "Rochor", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8525596, 1.3035362]}},
+      {"type": "Feature", "properties": {"name": "Sengkang", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8954533, 1.3916609]}},
+      {"type": "Feature", "properties": {"name": "Ang Mo Kio", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8495876, 1.3699718]}},
+      {"type": "Feature", "properties": {"name": "Hougang MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8925439, 1.3713312]}},
+      {"type": "Feature", "properties": {"name": "Buangkok MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8933582, 1.3829481]}},
+      {"type": "Feature", "properties": {"name": "City Hall", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8520677, 1.293076]}},
+      {"type": "Feature", "properties": {"name": "Esplanade", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8553744, 1.2939413]}},
+      {"type": "Feature", "properties": {"name": "Somerset MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8384389, 1.3004441]}},
+      {"type": "Feature", "properties": {"name": "Bayfront", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8589551, 1.2813386]}},
+      {"type": "Feature", "properties": {"name": "Queenstown", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8059204, 1.2948218]}},
+      {"type": "Feature", "properties": {"name": "Geylang Bahru Station (Exit A)", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8715658, 1.3214854]}},
+      {"type": "Feature", "properties": {"name": "Boon Keng", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.861623, 1.3200375]}},
+      {"type": "Feature", "properties": {"name": "Marymount", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8390947, 1.3490142]}},
+      {"type": "Feature", "properties": {"name": "Jalan Besar MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8554325, 1.3055083]}},
+      {"type": "Feature", "properties": {"name": "Bukit Batok MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7495883, 1.3490636]}},
+      {"type": "Feature", "properties": {"name": "Admiralty", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.800966, 1.4406049]}},
+      {"type": "Feature", "properties": {"name": "Canberra MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.829575, 1.443283]}},
+      {"type": "Feature", "properties": {"name": "Opp Tampines Stn/Int", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.946365, 1.353707]}},
+      {"type": "Feature", "properties": {"name": "Simei MRT", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.9533534, 1.3431616]}},
+      {"type": "Feature", "properties": {"name": "Trellis Twrs", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8438723, 1.3299469]}},
+      {"type": "Feature", "properties": {"name": "Opp Holland Village", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.7945051, 1.3126242]}},
+      {"type": "Feature", "properties": {"name": "Buona Vista", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7901128, 1.3072964]}},
+      {"type": "Feature", "properties": {"name": "The Amara", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8432251, 1.2748665]}},
+      {"type": "Feature", "properties": {"name": "Opp So Sofitel S'Pore", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8494204, 1.2800246]}},
+      {"type": "Feature", "properties": {"name": "Hub Synergy Pt", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.844894, 1.273978]}},
+      {"type": "Feature", "properties": {"name": "Aljunied", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8828099, 1.3164178]}},
+      {"type": "Feature", "properties": {"name": "Serangoon Gdn Circus", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8658235, 1.364023]}},
+      {"type": "Feature", "properties": {"name": "Opp Asiawide Ind Bldg", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8875881, 1.3373978]}},
+      {"type": "Feature", "properties": {"name": "Opp Blk 709", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.888781, 1.3675471]}},
+      {"type": "Feature", "properties": {"name": "Lakeside", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7207754, 1.344243]}},
+      {"type": "Feature", "properties": {"name": "Opp United Sq", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.844841, 1.316479]}},
+      {"type": "Feature", "properties": {"name": "Novena Stn", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.843437, 1.319627]}},
+      {"type": "Feature", "properties": {"name": "Jln Besar Stn Exit A", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.85486, 1.3045315]}},
+      {"type": "Feature", "properties": {"name": "Farrer Park MRT", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8554752, 1.3121953]}},
+      {"type": "Feature", "properties": {"name": "Opp Nicoll Highway Stn", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.862457, 1.300327]}},
+      {"type": "Feature", "properties": {"name": "Opp The Treasury", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8503651, 1.2905348]}},
+      {"type": "Feature", "properties": {"name": "Telok Ayer", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8485947, 1.282221]}},
+      {"type": "Feature", "properties": {"name": "Opp Darul Ghufran Mque", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.9389457, 1.3559489]}},
+      {"type": "Feature", "properties": {"name": "Eunos Stn", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.9049242, 1.320651]}},
+      {"type": "Feature", "properties": {"name": "Bedok", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.9301725, 1.3240113]}},
+      {"type": "Feature", "properties": {"name": "Gul Circle", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.661473, 1.3195079]}},
+      {"type": "Feature", "properties": {"name": "Opp Alexandra Pt", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8026249, 1.2768559]}},
+      {"type": "Feature", "properties": {"name": "One-North MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7875947, 1.2998113]}},
+      {"type": "Feature", "properties": {"name": "Buona Vista Stn Exit D", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.7909027, 1.3064348]}},
+      {"type": "Feature", "properties": {"name": "Opp Redhill Stn", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8165777, 1.2893337]}},
+      {"type": "Feature", "properties": {"name": "Opp Blk 2", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.806862, 1.286191]}},
+      {"type": "Feature", "properties": {"name": "Opp Great World City", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8328101, 1.2936773]}},
+      {"type": "Feature", "properties": {"name": "Dhoby Ghaut", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8457886, 1.2990936]}},
+      {"type": "Feature", "properties": {"name": "Stamford Ct", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8501764, 1.294089]}},
+      {"type": "Feature", "properties": {"name": "Aft Chijmes", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.851082, 1.294895]}},
+      {"type": "Feature", "properties": {"name": "Fu Lu Shou Cplx", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.854614, 1.30172]}},
+      {"type": "Feature", "properties": {"name": "Opp Blk 757", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8353036, 1.425929]}},
+      {"type": "Feature", "properties": {"name": "Punggol Temp Int", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.9022848, 1.4042505]}},
+      {"type": "Feature", "properties": {"name": "Punggol MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.9023559, 1.40517]}},
+      {"type": "Feature", "properties": {"name": "Blk 291A", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.897369, 1.395494]}},
+      {"type": "Feature", "properties": {"name": "Yio Chu Kang", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.844934, 1.3817217]}},
+      {"type": "Feature", "properties": {"name": "Ang Mo Kio Int", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8484982, 1.3696079]}},
+      {"type": "Feature", "properties": {"name": "MacPherson", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8898898, 1.3267049]}},
+      {"type": "Feature", "properties": {"name": "Bugis", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8558613, 1.3006614]}},
+      {"type": "Feature", "properties": {"name": "Opp VivoCity", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8222412, 1.2659496]}},
+      {"type": "Feature", "properties": {"name": "Fullerton Sq", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8533604, 1.2856639]}},
+      {"type": "Feature", "properties": {"name": "HarbourFront Bus Terminal", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8197393, 1.2638969]}},
+      {"type": "Feature", "properties": {"name": "UIC Bldg", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8497188, 1.2783691]}},
+      {"type": "Feature", "properties": {"name": "Opp Hong Lim Cplx", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8466963, 1.2845117]}},
+      {"type": "Feature", "properties": {"name": "Tanjong Pagar", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8467924, 1.2763419]}},
+      {"type": "Feature", "properties": {"name": "Pasir Ris", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.9493534, 1.3731912]}},
+      {"type": "Feature", "properties": {"name": "Kembangan", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.9129039, 1.3209998]}},
+      {"type": "Feature", "properties": {"name": "Orchard", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.831781, 1.3040084]}},
+      {"type": "Feature", "properties": {"name": "Tiong Bahru MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8269778, 1.2865018]}},
+      {"type": "Feature", "properties": {"name": "Newton MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8380316, 1.3137871]}},
+      {"type": "Feature", "properties": {"name": "Opp Blk 102", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.851051, 1.32802]}},
+      {"type": "Feature", "properties": {"name": "Bishan", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8481737, 1.3508449]}},
+      {"type": "Feature", "properties": {"name": "Novena Stn Exit B", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.842239, 1.3211]}},
+      {"type": "Feature", "properties": {"name": "Novena MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8433833, 1.3200248]}},
+      {"type": "Feature", "properties": {"name": "Caldecott MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.8396058, 1.3375953]}},
+      {"type": "Feature", "properties": {"name": "Tuas Link MRT Station", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.6367189, 1.3402502]}},
+      {"type": "Feature", "properties": {"name": "Jurong East Stn/Int", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.7425966, 1.3358972]}},
+      {"type": "Feature", "properties": {"name": "Clementi MRT", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7653304, 1.3148607]}},
+      {"type": "Feature", "properties": {"name": "Joo Koon", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.6783209, 1.3277353]}},
+      {"type": "Feature", "properties": {"name": "Admiralty Stn", "mode": "Bus"}, "geometry": {"type": "Point", "coordinates": [103.8007386, 1.4406899]}},
+      {"type": "Feature", "properties": {"name": "Yew Tee", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.7475018, 1.3973289]}},
+      {"type": "Feature", "properties": {"name": "Expo", "mode": "Rail"}, "geometry": {"type": "Point", "coordinates": [103.9614807, 1.3344041]}}
+    ]
+  }
+  </script>
+
+  <!-- Map behaviour: the code from map.js reads the embedded data instead of fetching a file. -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const stops = JSON.parse(document.getElementById("stops-data").textContent);
+    const map = L.map("map").setView([1.35, 103.83], 11);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    const overlays = {};
+    for (const [mode, colour] of [["Bus", "#006d77"], ["Rail", "#95235b"]]) {
+      const style = {radius: 6, color: colour, fillOpacity: 0.85};
+      overlays[mode] = L.geoJSON(stops, {
+        filter: feature => feature.properties.mode === mode,
+        pointToLayer: (feature, latlng) => L.circleMarker(latlng, style),
+        onEachFeature: (feature, layer) => {
+          const label = document.createElement("span");
+          label.textContent = feature.properties.name + " · " + mode;
+          layer.bindPopup(label);
+        }
+      }).addTo(map);
+    }
+    L.control.layers({}, overlays, {collapsed: false}).addTo(map);
+  </script>
+</body>
+</html>

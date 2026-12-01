@@ -19,7 +19,7 @@
           .metro-map-embed {
             position: relative;
             width: 100%;
-            height: 470px;
+            height: 345px;
             overflow: hidden;
             border-radius: 18px;
             background: rgba(255, 255, 255, 0.78);
@@ -48,182 +48,18 @@
             font-size: 0.78em;
             color: var(--ink-soft);
           }
-        </style>
-        <style>
-  .spotlight-demo {
-    --ground: #fff5fa;
-    --panel: #ffffff;
-    --ink: #6f3050;
-    --ink-strong: #9f1454;
-    --ink-soft: #9a5f7a;
-    --line: rgba(143, 57, 95, 0.16);
-    --schematic: #b06a8c;      /* structural line colour on paper */
-    --accent: #ff5fa2;         /* the "spotlight" */
-    --accent-strong: #d81b74;
-    --cyan: #2a9db8;
-    --code-bg: #3a0f27;
-    --code-ink: #ffe4f0;
-    --dim-opacity: 0.14;
-    --radius: 16px;
-    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  }
 
-  .spotlight-demo, .spotlight-demo * { box-sizing: border-box; }
+          /* plain-text prompt blocks: same box as highlighted code, without keyword colouring */
+          pre code.no-highlight {
+            padding: 0.5em;
+            background: #f0f0f0;
+            color: #000;
+          }
 
-  .stage {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: 0 20px 48px rgba(166, 55, 110, 0.12);
-  }
-
-  /* Mode toolbar */
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    align-items: center;
-    padding: 11px 14px;
-    border-bottom: 1px solid var(--line);
-  }
-  .toolbar .grouplabel {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-right: 2px;
-  }
-  .mode-btn {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 5px 12px;
-    cursor: pointer;
-    transition: all 0.18s ease;
-  }
-  .mode-btn:hover { border-color: var(--accent); }
-  .mode-btn[aria-pressed="true"] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-    font-weight: 600;
-  }
-  .mode-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-
-  /* Diagram + legend split */
-  .split { display: grid; grid-template-columns: 1.55fr 1fr; }
-  @media (max-width: 640px) {
-    .split { grid-template-columns: 1fr; }
-    .legend { border-left: none !important; border-top: 1px solid var(--line); }
-  }
-
-  .diagram-pane {
-    padding: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background:
-      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px;
-    background-color: var(--panel);
-  }
-  svg#diagram { width: 100%; height: auto; max-width: 380px; }
-
-  /* ── THE CORE MECHANIC ─────────────────────── */
-  .component { cursor: pointer; }
-  .component, .component * { transition: opacity 0.35s ease, filter 0.35s ease; }
-  svg.focus-mode .component { opacity: var(--dim-opacity); }        /* dim all      */
-  svg.focus-mode .component.active { opacity: 1; }                  /* relight one  */
-  svg.recede.focus-mode .component:not(.active) { filter: grayscale(1) blur(0.6px); }
-  svg.glow .component.active .glowable { filter: drop-shadow(0 0 6px var(--accent)); }
-  svg.hovermode:hover .component { opacity: var(--dim-opacity); }   /* pure-CSS     */
-  svg.hovermode .component:hover { opacity: 1; }
-
-  /* schematic styling */
-  .stroke  { fill: none; stroke: var(--schematic); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
-  .fillbox { fill: var(--panel); stroke: var(--schematic); stroke-width: 2.4; }
-  .accentfill { fill: var(--schematic); opacity: 0.14; }
-  .plabel  { font-family: var(--mono); font-size: 13px; fill: var(--ink); font-weight: 600; }
-  .flow    { stroke: var(--cyan); stroke-width: 2.4; fill: none; stroke-dasharray: 5 5; }
-  .component.active .stroke,
-  .component.active .fillbox { stroke: var(--accent-strong); }
-  .component.active .accentfill { fill: var(--accent); opacity: 0.22; }
-  .component.active .plabel { fill: var(--accent-strong); }
-
-  /* Legend */
-  .legend {
-    padding: 16px;
-    border-left: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .legend h2 {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin: 0 0 4px;
-    font-weight: 600;
-  }
-  .leg-item {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 8px 10px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: transparent;
-    cursor: pointer;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink);
-    text-align: left;
-    transition: all 0.18s ease;
-  }
-  .leg-item:hover { border-color: var(--accent); }
-  .leg-item.active { border-color: var(--accent); background: var(--accent-soft, rgba(255,95,162,0.12)); }
-  .leg-item:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-  .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; background: var(--schematic); }
-  .leg-item.active .swatch { background: var(--accent); }
-  .hint { margin-top: 4px; font-size: 11px; color: var(--ink-soft); line-height: 1.45; }
-
-  /* Code panel */
-  .code-panel {
-    margin-top: 12px;
-    background: var(--code-bg);
-    border-radius: var(--radius);
-    overflow: hidden;
-    border: 1px solid var(--line);
-  }
-  .code-head {
-    display: flex; align-items: center; gap: 7px;
-    padding: 9px 14px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-  }
-  .dot { width: 10px; height: 10px; border-radius: 50%; }
-  .code-title { margin-left: 5px; font-family: var(--mono); font-size: 11px; color: #c58fa9; }
-  pre {
-    margin: 0;
-    padding: 14px 16px;
-    overflow-x: auto;
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--code-ink);
-    tab-size: 2;
-  }
-  pre .c   { color: #a56682; font-style: italic; }
-  pre .k   { color: #ffb0d4; }
-  pre .s   { color: #8fe3d3; }
-  pre .sel { color: #ffd27f; }
+          html[data-theme="dark"] pre code.no-highlight {
+            background: #121215;
+            color: #e8e8ec;
+          }
         </style>
     </head>
   <body>
@@ -244,598 +80,663 @@ class: center
 <button onclick="window.location.href='index.html'">Go Back to Menu</button>
 .toc-wrapper[
   <div class="toc">
-    <a href="#overview" class="toc-item">Why Web Maps Matter</a>
-    <a href="#scale" class="toc-item">Scale, Zoom and Resolution</a>
-    <a href="#query" class="toc-item">Map-Based Spatial Query</a>
-    <a href="#spotlight" class="toc-item">SVG Feature Spotlight</a>
-    <a href="#tutorial" class="toc-item">Tutorial Workflow</a>
+    <a href="#overview" class="toc-item">Choose the reader’s task</a>
+    <a href="#scale" class="toc-item">Design across scales</a>
+    <a href="#query" class="toc-item">Try a map query</a>
+    <a href="#tutorial" class="toc-item">Build the transit map</a>
+    <a href="#devtools" class="toc-item">Study a design with AI</a>
+    <a href="#assignment-map" class="toc-item">Publish your assignment choropleth</a>
   </div>
 ]
----
 
+---
 
 name: overview
 
-## Week 12 Focus
+## Where can a reader find a bus stop or rail station?
 
-In this lecture, students will learn how to communicate spatial patterns through interactive maps and how to adapt map design to different viewing scales.
+A resident wants to explore the transit locations recorded in a Singapore points-of-interest (POI) sample. At the island view, the symbols overlap. In a neighbourhood, the resident wants to click one and learn its name.
 
-- Use web maps to present spatial data to a non-specialist audience
-- Design symbology and labelling for overview, city, and local scales
-- Understand how zoom level, spatial resolution, and screen resolution shape what should be shown
-- Build simple map-based query interactions such as click, filter, and search
+By the end of the tutorial you will be able to do three things.
 
----
+- Choose what the reader can see at each scale and explain how the source limits that view.
+- Build a map that identifies a stop and lets the reader select a transport mode.
+- Turn your earlier assignment choropleth into an interactive Folium map and publish it on your Class 1 GitHub Pages site.
 
-## Intended Learning Outcomes
+**Bring to class:** your assignment polygon GeoJSON and the finished map with its legend. [Go straight to the assignment practical](#assignment-map).
 
-By the end of this session, students should be able to:
+???
 
-1. Explain the difference between map scale, zoom level, spatial resolution, and display resolution
-2. Match map design choices to different levels of spatial detail
-3. Describe common patterns for map-based spatial query in web applications
-4. Build a simple interactive web map with popups, styling, and attribute-based filtering
+Ask students what extra data they would need if the resident instead asked when the next bus arrives.
 
 ---
 
-## Lecture Structure
+## When does a reader need control?
 
-1. Why web-based spatial visualisation matters
-2. Designing maps for different scales and resolutions
-3. Spatial query patterns in interactive maps
-4. A practical tutorial workflow with Leaflet and GeoJSON
-5. The same workflow in Python with Folium
+.webmap-table[
 
----
+| Reader’s question | Suitable format | What the author decides |
+|---|---|---|
+| Where are the largest gaps in our sample? | A static map in a report | One extent, a legible scale and labels for the gaps being discussed |
+| How does a pattern change from the whole city to one neighbourhood? | A guided sequence of views | The order of places, zoom levels and accompanying explanation |
+| Which recorded rail station is near a place I know? | An exploratory web map | A starting extent, a mode selector and the details shown on click |
 
-## Why Web Maps?
+]
 
-Web maps are useful because they combine three tasks in a single interface:
-
-- **Visualisation**: see patterns, clusters, gaps, and contrasts
-- **Navigation**: pan and zoom between regional and local context
-- **Query**: click on features and ask what is located where
-
-The main difference from a printed map is that the reader becomes an active user.
+Think back to [cartographic design](week05_Cartography.html). Colour, labels and visual hierarchy still matter each time the view changes.
 
 ---
 
 .right_half[
     <div style="flex: 1;" align="center">
         <figure>
-        <video src="imgs/interactive_visualisation_example-www.washingtonpost.com.mp4" controls muted loop playsinline style="max-height: 400px; max-width: 100%;"></video>
+        <video src="imgs/interactive_visualisation_example-www.washingtonpost.com.mp4" controls muted loop playsinline style="max-height: 330px; max-width: 100%;"></video>
         <figcaption>2024 US presidential election vote map. © The Washington Post (screen recording on mobile).</figcaption>
-        <figsubcaption>Source: https://www.washingtonpost.com/elections/interactive/2024/2024-election-vote-map/</figsubcaption>
+        <a href="https://www.washingtonpost.com/elections/interactive/2024/2024-election-vote-map/">Open the original graphic</a>
         </figure>
     </div>
 ]
 
-## A Good Example: 2024 US Election Vote Map
+## Who chooses the next view?
 
-What to notice:
+Play the recording of the 2024 US election map. Each grain of sand represents one vote. Piles show where votes accumulate, including minority votes in a county.
 
-- **Overview first**: the national map shows the broad pattern before any detail
-- **Scroll-driven storytelling**: the map moves from the nation to Georgia and Pennsylvania as the reader scrolls
-- **Creative symbolisation**: vote counts become 3D "sand piles", so volume carries the data
-- **Free exploration at the end**: a pan-and-zoom map lets readers check their own state
-- **Restrained design**: a simple two-colour scheme keeps the message clear
+- While the reader scrolls, the authors choose which places to compare.
+- At the end, the reader can pan and zoom to a place of their choice.
+
+**Discuss** which part you would use to explain a national result and which you would use to investigate your own county.
 
 ---
 
-## Another Example: Singapore Sketched
+## How does a map tell a neighbourhood’s story?
 
-Scroll inside the frame: an illustrated tour of Singapore's 24 towns and three estates, each drawn with features that reflect its history.
+Pick a town in *Singapore Sketched*. Which illustrated landmark helps you recognise it? What would a basemap and a point marker leave out?
 
 <div align="center">
   <figure>
-    <iframe src="https://www.straitstimes.com/multimedia/graphics/2026/08/singapore-map-towns/index.html" style="width: 95%; height: 350px; border: 1px solid #ccc;" loading="lazy" title="Singapore sketched: An illustrated tour of the sunny island"></iframe>
+    <iframe src="https://www.straitstimes.com/multimedia/graphics/2026/08/singapore-map-towns/index.html" style="width: 95%; height: 275px; border: 1px solid #ccc;" loading="lazy" title="Singapore sketched: An illustrated tour of the sunny island"></iframe>
     <figcaption>Singapore sketched: An illustrated tour of the sunny island. Ang Qing, Billy Ker, et al., The Straits Times, 8 Aug 2026.</figcaption>
-    <figsubcaption>Source: https://www.straitstimes.com/multimedia/graphics/2026/08/singapore-map-towns/index.html</figsubcaption>
+    <a href="https://www.straitstimes.com/multimedia/graphics/2026/08/singapore-map-towns/index.html">Open the illustrated tour</a>
   </figure>
 </div>
 
 ---
 
-## Example: An Interactive Story Map
+name: scale
 
-Interactive maps let the reader explore, filter, and follow a narrative at their own pace, rather than reading a single fixed image.
+## What changes when you zoom in?
 
-**The Pudding — "Happy Map"** <a href="https://pudding.cool/2026/02/happy-map/" target="_blank">https://pudding.cool/2026/02/happy-map/</a>
+.webmap-table[
 
-<iframe
-    class="map-embed"
-    src="https://pudding.cool/2026/02/happy-map/"
-    title="The Pudding — Happy Map"
-    loading="lazy">
-</iframe>
+| Concept | What it means for a transit map |
+|---|---|
+| Map scale | The ratio of a distance on the map to distance on the ground. A large-scale view shows a smaller area in more detail. |
+| Zoom level | The browser’s step between wider and closer views. Use it to decide when labels fit. |
+| Spatial resolution and positional accuracy | A raster cell has a ground size. A stop point has uncertainty about where it was recorded. Both constrain the detail you can interpret. |
+| Display resolution | More screen pixels can render a sharper symbol. Its centre still comes from the same coordinates. |
+
+]
+
+**Check your interpretation.** If a point was placed at the centre of a postcode area, can a reader use it to find the station entrance?
+
+<details><summary>Compare your answer</summary>Zooming in enlarges the same point. To mark an entrance, you would need its own surveyed or verified location.</details>
 
 ---
 
-## Example: An Interactive Story Map
+## Design the island view and the street view together
 
-A data-journalism piece that combines an interactive map with scrollytelling to guide the reader through a spatial story step by step.
+.webmap-table[
 
-What to notice in a piece like this:
+| View | What the reader wants to see | A design to try |
+|---|---|---|
+| Island | Where records concentrate | Cluster nearby points and explain what the count represents. |
+| Neighbourhood | Which modes appear around a destination | Distinguish bus and rail, keep the basemap quiet and allow either layer to be hidden. |
+| Street | The identity of one stop | Reveal its name and mode on click. Show an entrance only if the source locates it. |
 
-- the map is paired with text that builds an argument, not left to speak alone
-- interaction is **guided**, so the reader is led through a sequence rather than left to wander
-- each state of the map answers one question before moving to the next
-- design, colour, and framing still carry the message, exactly as in a static map
+]
+
+**Sketch two views.** Pick one label you would hide at island scale and say when it becomes useful.
 
 ???
 
-Ask students: what is the one main message the piece wants you to leave with? Where does interaction help the story, and where might it let the reader miss the point? This connects directly to the next slide on storytelling and responsibility.
-
----
-
-
-## From Static Cartography to Interactive Cartography
-
-Printed maps optimise a single view.
-
-Web maps must support a sequence of views:
-
-- an overview at small scale
-- an exploratory city view at medium scale
-- a detailed inspection view at large scale
-
-This means the map should not show the same amount of information at every zoom level.
-
----
-
-## Static vs Interactive Maps: Key Differences
-
-A static map is a **finished statement**: the cartographer fixes every decision in advance.
-
-An interactive map is a **system of views**: the reader shares control over what to see.
-
-.webmap-table[
-
-| Aspect | Static Map | Interactive Map |
-|---|---|---|
-| Control of the view | cartographer | shared: author designs, reader explores |
-| Scale | one fixed scale | multiple zoom levels with different detail |
-| Information capacity | limited to what fits legibly on one page | layered: detail appears on demand |
-| Reading mode | take it in at a glance | explore and ask questions |
-| Time | a snapshot | can animate, use a time slider, or update live |
-| Consistency | every reader sees the same thing | readers may see different things |
-| Cost and upkeep | low; lasts indefinitely as a file | needs hosting and upkeep; links can break |
-
-]
-
----
-
-## Applied Scenarios and Advantages
-
-.webmap-table[
-
-| | Static Map | Interactive Map |
-|---|---|---|
-| **Typical scenarios** | academic papers, reports and policy documents; print media and posters; official planning or zoning maps; slides with one clear message | data journalism; exploring large or detailed datasets; real-time monitoring (traffic, weather, disasters); dashboards; location lookup; participatory mapping |
-| **Main advantages** | one clear message; full control of layout and design quality; reproducible and citable; no technical dependencies; easy to print and archive | overview first, detail on demand; far more data without clutter; readers can find information that matters to them; supports live or time-based data; query links the map to its attribute data |
-
-]
-
-<div class="webmap-note">Interactive is not automatically better. Use interactivity when readers need to explore or find something personal to them; use a static map when the goal is to deliver one specific message. The Washington Post example combines both: a guided story first, then free exploration.</div>
-
----
-
-name: scale
-
-## Scale, Zoom and Resolution
-
-These terms are related, but they are not identical.
-
-- **Map scale**: relationship between map distance and ground distance
-- **Zoom level**: a discrete level in a web map interface
-- **Spatial resolution**: the smallest ground unit that the data can meaningfully represent
-- **Display resolution**: how many pixels the screen can draw
-
-Poor maps often fail because these four elements are treated as if they were the same thing.
-
----
-
-## Practical Interpretation
-
-.webmap-table[
-
-| Concept | Main Question | Typical Design Consequence |
-|---|---|---|
-| Scale | How much area do we show? | Reduce clutter at small scales |
-| Zoom level | What view is the user currently at? | Change visibility and line widths dynamically |
-| Spatial resolution | How detailed is the dataset itself? | Avoid over-claiming precision |
-| Screen resolution | How sharp is the display? | Ensure symbols and labels remain legible |
-
-]
-
-<div class="webmap-note">A dataset can look detailed on screen but still be analytically coarse if its original spatial resolution is low.</div>
-
----
-
-## Designing for Different Scales
-
-.webmap-table[
-
-| View | Typical User Goal | Recommended Design |
-|---|---|---|
-| Regional overview | Understand broad distribution | simplified polygons, few labels, restrained colour palette |
-| City scale | Compare districts or corridors | medium detail, thematic symbology, selected labels |
-| Street or site scale | Inspect individual features | precise points/lines, popups, search, measurement |
-
-]
-
-The rule is simple: as the user zooms in, the map can reveal more detail, but only when that detail is meaningful.
-
----
-
-## Scale-Dependent Styling Rules
-
-- Use fewer categories and larger generalized units at small scales
-- Increase line width and symbol size only when features become spatially separable
-- Delay dense labels until medium or large scale
-- Avoid basemaps with too much texture when thematic layers are the main message
-- Hide low-priority layers until the user reaches an appropriate zoom level
-
----
-
-## Data Resolution Should Constrain Design
-
-If your raster is 30 m resolution, the map should not imply building-level accuracy.
-
-If your point data is geocoded only to a postcode or planning zone, do not symbolise it as if it were exact door-level location.
-
-Design should represent what the data can actually support, not what the interface makes possible.
-
----
-
-## A Good Web Map Balances Four Layers of Design
-
-1. **Basemap**: the contextual background
-2. **Thematic data**: the main message
-3. **Interaction**: the actions available to the user
-4. **Interface**: legend, filters, search, and explanatory text
-
-If one layer dominates the others, the map becomes harder to read.
+Ask students to zoom out on their own finished map. Clustering is an optional extension later in the practical.
 
 ---
 
 name: query
 
-## What Is Map-Based Spatial Query?
-
-Map-based query means using the map interface itself to ask questions about spatial data.
-
-Typical user questions include:
-
-- What is this feature?
-- Which features are near this location?
-- Which areas satisfy a condition?
-- What changes when I switch layer, time, or category?
-
----
-
-## Common Query Patterns
+## Turn the reader’s question into an action
 
 .webmap-table[
 
-| Query Pattern | User Action | Typical Output |
+| Question | Action | What the reader should get back |
 |---|---|---|
-| Identify | click a feature | popup or side panel |
-| Filter | choose a category | subset of visible features |
-| Search | type a place or ID | map zooms to target |
-| Spatial selection | draw area or buffer | selected set of records |
-| Nearest feature | click a point | closest object and distance |
+| What is this point? | Identify by clicking | A popup with its recorded name and mode |
+| Where are the rail records? | Filter by mode | Rail points in their original spatial context and a way to restore all points |
+| Where is a particular named stop? | Search an attribute | A highlighted match and its location |
+| Which stops fall in this district? | Select by polygon | Records whose coordinates fall inside the boundary |
 
 ]
 
----
-
-## Query Design Principles
-
-- The map should respond quickly and clearly to each action
-- The interface should show what has been selected and why
-- Query results should preserve spatial context instead of replacing it entirely
-- Filters should be reversible and easy to reset
-- Popups should answer the likely question first, not dump the full attribute table
+The tutorial implements the first two. Answering “Which stop is easiest to walk to?” would also require a walking network and accessible entrances.
 
 ---
 
-## Simple Example: Identify Query on a Map
+name: metro
 
-Clicking a point feature is the most basic query interaction.
+## Try it on the Ho Chi Minh City metro demo
 
-The interaction chain is:
-
-1. user clicks a feature
-2. the application matches the click to a spatial object
-3. the object attributes are retrieved
-4. a popup or side panel displays selected information
-
-This is often enough for introductory teaching because it links geometry, attributes, and user interaction directly.
-
----
-
-## Demo Example: Interactive Metro Map
+Hover over or tap the stacked-layers icon at the top right of the map. Clear every checkbox except **Line 3A Line**. Click a coloured point, read its popup, then tick another line to bring its points back.
 
 <div class="metro-map-embed">
 <div class="folium-map" id="map_944b1f557253398076a48e45ab22214c"></div>
 </div>
 
----
+<div class="webmap-note">Your popup should say “Line 3A”. The demo shows line membership. What else would a passenger need to know before travelling?</div>
 
-## What This Demo Already Teaches
+???
 
-- point layers can be styled to communicate importance
-- popups support basic identify query
-- a basemap provides urban context
-- colour, symbol size, and popup text together form the user experience
-
-This is a simple map, but it already demonstrates the core logic of map-based spatial query.
+This is an illustration of layer selection. The demo does not supply a timetable or verify operating status. The class will now build these interactions for the Singapore sample.
 
 ---
 
 name: tutorial
 
-## Tutorial Roadmap
+## Build a map from Singapore transit records
 
-In the tutorial, we will build a basic interactive map in four stages:
+**Reader’s task.** Show rail records only, identify one station by name, then bring the bus records back into view.
 
-1. prepare spatial data in GeoJSON format
-2. create a Leaflet map with a suitable basemap
-3. style features and bind popups
-4. add a simple query control for filtering and zooming
+Create a folder called `transit`. Save the <a href="data/singapore_poi_sample.csv" download="singapore_poi_sample.csv">course POI sample (CSV)</a> there as `singapore_poi_sample.csv`. This table has one place per row.
 
----
+| Input | Expected result |
+|---|---|
+| 8,672 POI records in the course CSV | 83 tagged as bus stations and 69 tagged as subway stations |
+| One named point per selected record | 152 points when both modes are visible |
 
-## Step 1: Prepare the Data
+Try this point example in **Folium** (Python) or **Leaflet** (JavaScript). For the [assignment practical](#assignment-map), use your own polygons.
 
-For a simple web map, the easiest starting format is **GeoJSON**.
-
-Each feature should have:
-
-- geometry
-- a small set of clear attributes
-- a field that can be used for styling or filtering
-
-Example attributes for a station layer:
-
-- `name`
-- `line`
-- `status`
-- `ridership_class`
+An empty area means the sample contains no selected records there. A service-gap analysis needs a complete inventory and service data. [Dataset source](https://github.com/BlueSkyLT/siteselect_sg)
 
 ---
 
-## Step 2: Create the Base Map
+name: python-setup
+
+## Set up your exercise folder
+
+Open your exercise folder in a code editor. In VS Code, use **File → Open Folder**, then **Terminal → New Terminal** to enter commands there. You’ll need Python 3 and an internet connection to load the street map in your browser.
+
+Activate your course Python environment, or create one by running the two lines for your system. [Python downloads](https://www.python.org/downloads/) · [Virtual environments](https://docs.python.org/3/library/venv.html)
+
+.left_half[
+
+**Windows** · Choose the **Command Prompt** terminal profile.
+
+```bat
+py -3 -m venv .venv
+.venv\Scripts\activate.bat
+```
+
+]
+.right_half[
+
+**macOS or Linux** · Use your terminal’s bash or zsh shell.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+]
+<div style="clear:both"></div>
+
+In that same terminal, run `python -m pip install pandas geopandas`. Keep it open for the preparation and map steps.
+
+---
+
+## Prepare the shared GeoJSON
+
+Create `prepare_stops.py` in `transit`. Copy this block into the file and save it. The two station columns hold true/false flags. The `|` operator keeps a row when either flag is true.
+
+```python
+import pandas as pd
+import geopandas as gpd
+
+poi = pd.read_csv("singapore_poi_sample.csv")
+stops = poi.loc[poi.bus_station | poi.subway_station].copy()
+stops["mode"] = stops["subway_station"].map({True: "Rail", False: "Bus"})
+points = gpd.points_from_xy(stops.lng, stops.lat)
+geo = gpd.GeoDataFrame(stops[["name", "mode"]], geometry=points, crs="EPSG:4326")
+geo.to_file("stops.geojson", driver="GeoJSON", index=False)
+print(geo["mode"].value_counts())
+```
+
+In the terminal, run `python prepare_stops.py`. Look for **Bus 83** and **Rail 69** in the output and a new file called `stops.geojson` beside the CSV.
+
+???
+
+The two tags do not overlap in this sample. When applying the method to a different file, check for overlapping categories, missing coordinates and duplicate identifiers before choosing how to assign a mode.
+
+---
+
+## Follow one record from the CSV to the map
+
+Open `stops.geojson` in your editor and search for **Eunos**. GeoJSON stores geographic features as text. Eunos is one point in this `FeatureCollection` of 152 records.
+
+```json
+{
+  "type": "Feature",
+  "properties": {"name": "Eunos", "mode": "Rail"},
+  "geometry": {"type": "Point", "coordinates": [103.9028883, 1.3197342]}
+}
+```
+
+- **Geometry** tells the map where to draw the point. EPSG:4326 identifies the WGS 84 coordinate system. GeoJSON writes these degrees as **longitude, latitude**.
+- **Properties** supply the popup and filter. Eunos appears when Rail is selected. Its popup reads **Eunos · Rail**.
+
+Choose [Leaflet in JavaScript](#file-layout) or [Folium in Python](#folium). Trying both? Copy `stops.geojson` to a second folder so each map has its own `index.html`.
+
+---
+
+name: file-layout
+
+## How do three map files fit inside one HTML page?
+
+| What you want to change | Three-file Leaflet map | Single-file Leaflet map |
+|---|---|---|
+| The heading or map height | Edit `index.html`. It holds the page and loads `map.js`. | Edit the heading or map style in `index.html`. |
+| A marker colour or popup | Edit `map.js`. Its `fetch` call reads `stops.geojson`. | Edit the inline `<script>`. It reads the data block on the same page. |
+| A station name or location | Edit a feature in `stops.geojson`. You can replace the data file on its own. | Edit that feature in the embedded GeoJSON block named `stops-data`. |
+| What to share | Publish the three files together in one folder. | Share one `index.html`. Both versions load Leaflet and street tiles online. |
+
+<a href="html_snippets/transit/index.html" target="_blank" rel="noopener">Open the single-file map</a> · <a href="html_snippets/transit/index.html" download="index.html">Download its index.html</a>. Open the download in a text editor and search for <strong>Eunos</strong> to find its record. Next, [build the three-file version](#leaflet).
+
+---
+
+name: leaflet
+
+## Leaflet · Create the map page
+
+Create `index.html` and `map.js` beside `stops.geojson`. Paste this block into `index.html`. The stylesheet positions the map controls. The scripts load Leaflet and then your own drawing instructions.
 
 ```html
-<div id="map" style="height: 520px;"></div>
-<script>
-  const map = L.map('map').setView([1.3521, 103.8198], 11);
-
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors'
-  }).addTo(map);
-</script>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singapore transit sample</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<h1>Singapore transit sample</h1>
+<p>Choose Bus or Rail in the layer control. Click a point for its name.</p>
+<div id="map" style="height: 65vh"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="./map.js"></script>
+</html>
 ```
 
-This gives you an interactive canvas with pan and zoom controls.
+The map goes inside the element named `map`. Its height of `65vh` reserves 65% of the browser window’s height. [Leaflet 1.9.4 map example](https://leafletjs.com/reference-1.9.4.html#map-usage)
 
 ---
 
-## Step 3: Add a Thematic Layer
+## Leaflet · Draw the basemap and read the stops
+
+Paste this first block into `map.js`. Leaflet’s `setView` takes the centre as **latitude, longitude** and a zoom level. The tile layer draws the background streets from small map images.
 
 ```javascript
-function stationStyle(feature) {
-  return {
-    radius: feature.properties.line === 'Circle Line' ? 8 : 6,
-    color: '#ffffff',
-    weight: 1,
-    fillColor: feature.properties.status === 'Interchange' ? '#d81b74' : '#ff8fbc',
-    fillOpacity: 0.85
-  };
-}
-
-function onEachFeature(feature, layer) {
-  layer.bindPopup(
-    `<strong>${feature.properties.name}</strong><br>` +
-    `Line: ${feature.properties.line}<br>` +
-    `Status: ${feature.properties.status}`
-  );
-}
-
-const stationLayer = L.geoJSON(stationsGeoJson, {
-  pointToLayer: (feature, latlng) => L.circleMarker(latlng, stationStyle(feature)),
-  onEachFeature
+const map = L.map("map").setView([1.35, 103.83], 11);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
+
+const response = await fetch("./stops.geojson");
+if (!response.ok) throw new Error("Could not load stops.geojson");
+const stops = await response.json();
 ```
 
-Now the map supports a basic identify query through popups.
+`fetch("./stops.geojson")` requests the file beside the page. `await response.json()` waits for the data and reads it into `stops`. The next block draws the points over the streets.
 
 ---
 
-## Step 4: Add a Simple Filter Query
+## Leaflet · Identify a point and filter by mode
+
+Append this block to `map.js` and save. Each loop builds a switchable layer. It selects one mode, draws its circles and attaches a popup to each.
 
 ```javascript
-function filterByLine(selectedLine) {
-  stationLayer.clearLayers();
-
-  const filtered = {
-    type: 'FeatureCollection',
-    features: stationsGeoJson.features.filter((feature) => {
-      return selectedLine === 'All' || feature.properties.line === selectedLine;
-    })
-  };
-
-  stationLayer.addData(filtered);
-
-  if (filtered.features.length > 0) {
-    map.fitBounds(stationLayer.getBounds(), { padding: [20, 20] });
-  }
+const overlays = {};
+for (const [mode, colour] of [["Bus", "#006d77"], ["Rail", "#95235b"]]) {
+  const style = {radius: 6, color: colour, fillOpacity: 0.85};
+  overlays[mode] = L.geoJSON(stops, {
+    filter: f => f.properties.mode === mode,
+    pointToLayer: (f, latlng) => L.circleMarker(latlng, style),
+    onEachFeature: (f, layer) => {
+      const label = document.createElement("span");
+      label.textContent = f.properties.name + " · " + mode;
+      layer.bindPopup(label);
+    }
+  }).addTo(map);
 }
+L.control.layers({}, overlays, {collapsed: false}).addTo(map);
 ```
 
-This turns the map into a query interface rather than a static display.
-
----
-
-## Step 5: Design the Interface Around the Query
-
-The control panel should help the user understand the map rather than compete with it.
-
-- put the most common query first
-- label controls with user questions, not technical field names
-- keep the legend visible
-- provide a reset button
-- show empty-state feedback when no result matches the query
-
----
-
-## Recommended Classroom Workflow
-
-1. Prepare data in QGIS and export a small GeoJSON layer
-2. Test symbology in QGIS before moving to the browser
-3. Build a simple Leaflet map locally
-4. Add one query at a time: popup, filter, then search
-5. Evaluate whether the map reads clearly at overview and local zoom levels
+Both layers start visible. [Open and test your map](#test-map) · [Leaflet 1.9.4 GeoJSON options](https://leafletjs.com/reference-1.9.4.html#geojson)
 
 ---
 
 name: folium
 
-## The Same Workflow in Python: Folium
+## Folium · Read the same stops in Python
 
-**Folium** is a Python library built on top of **Leaflet.js**. You write Python; Folium writes the Leaflet HTML and JavaScript for you.
-
-```bash
-pip install folium
-```
-
-Other Python options for maps:
-
-- **GeoPandas**: `gdf.plot()` for static maps, `gdf.explore()` for a quick interactive map
-- **Matplotlib**: full control over static, publication-style figures
-- **Plotly**: interactive charts and maps, often combined with Pandas and GeoPandas
-
----
-
-## Folium Step 1: Create the Base Map
+In your exercise terminal, run `python -m pip install folium`. Create `build_map.py` beside `stops.geojson` and paste in this first block.
 
 ```python
 import folium
-
-m = folium.Map(
-    location=[1.35, 103.83],   # [lat, lng]: Singapore
-    zoom_start=11,             # larger = closer
-    tiles="OpenStreetMap",     # default basemap, no API key needed
-    width=800, height=500      # optional frame size in pixels
-)
-m                              # display in a notebook
-m.save("singapore_map.html")   # host on GitHub Pages or any server
-```
-
-- `"OpenStreetMap"` works out of the box; lighter basemaps such as CartoDB Positron now require an API key
-- A custom basemap (e.g., a Mapbox style) can be passed as a tile URL in `tiles=...`, together with an `attr=...` attribution
-
----
-
-## Folium Step 2: Point, Line and Polygon
-
-```python
-m = folium.Map(location=[1.29, 103.85], zoom_start=14)
-
-# Point
-folium.Marker([1.2834, 103.8607], popup="Marina Bay Sands").add_to(m)
-
-# Line: an ordered list of vertices
-folium.PolyLine([[1.3040, 103.8318], [1.2840, 103.8514], [1.2834, 103.8607]],
-                color="#d81b74", weight=4).add_to(m)
-
-# Polygon: vertices joined into a closed shape
-folium.Polygon([[1.2900, 103.8450], [1.2900, 103.8550],
-                [1.2800, 103.8550], [1.2800, 103.8450]],
-               fill=True, fill_opacity=0.3).add_to(m)
-m
-```
-
----
-
-## Folium Step 3: Load Real Spatial Data
-
-Most of the time, data arrive as **Shapefile**, **GeoPackage** or **GeoJSON**. Read them with GeoPandas and pass them to Folium:
-
-```python
 import geopandas as gpd
+from html import escape
 
-gdf = gpd.read_file("path/to/subzones.geojson").to_crs(epsg=4326)
-
+stops = gpd.read_file("stops.geojson").to_crs(4326)
 m = folium.Map(location=[1.35, 103.83], zoom_start=11)
-folium.GeoJson(
-    gdf,
-    tooltip=folium.GeoJsonTooltip(fields=["SUBZONE_N"])  # identify query on hover
-).add_to(m)
-m
 ```
 
-Folium expects WGS84 (EPSG:4326) coordinates, so reproject first.
+`stops` holds the points and their attributes. `m` is the map you will add them to. Folium takes **latitude, longitude** for locations, so the next block passes each point’s `y` before its `x`.
 
 ---
 
-## Folium Step 4: Heatmap and Marker Clusters
+## Folium · Make each mode a selectable layer
 
-Around 8,700 Singapore POIs from the LTSG dataset: [data/singapore_poi_sample.csv](data/singapore_poi_sample.csv)
+Append this block to `build_map.py` and save. The outer loop creates the Bus and Rail groups. The inner loop adds a circle and popup for each record in that group.
 
 ```python
-import pandas as pd
-from folium.plugins import HeatMap, FastMarkerCluster
+for mode, colour in [("Bus", "#006d77"), ("Rail", "#95235b")]:
+    group = folium.FeatureGroup(name=mode).add_to(m)
+    for stop in stops.loc[stops["mode"] == mode].itertuples():
+        folium.CircleMarker(
+            location=[stop.geometry.y, stop.geometry.x],
+            radius=6, color=colour, fill=True, fill_opacity=0.85,
+            popup=escape(stop.name) + " · " + mode
+        ).add_to(group)
 
-df = pd.read_csv("data/singapore_poi_sample.csv")
-points = df[["lat", "lng"]].values.tolist()
-
-m = folium.Map(location=[1.35, 103.83], zoom_start=11)
-HeatMap(points, radius=15, name="POI density").add_to(m)
-FastMarkerCluster(points, name="POI clusters").add_to(m)
-folium.LayerControl().add_to(m)   # toggle between the two views
-m
+folium.LayerControl(collapsed=False).add_to(m)
+m.save("index.html")
 ```
 
-POIs concentrate in the **City Centre**, with secondary clusters around **Jurong** and **Woodlands**. Try zooming in: the clusters split apart, a direct example of scale-dependent display.
+Run `python build_map.py`. Look for `index.html` beside your script. Rerun the script after editing it to update the map. [Open and test your map](#test-map) · [Folium layer control guide](https://python-visualization.github.io/folium/latest/user_guide/ui_elements/layer_control.html)
 
 ---
 
-## Folium References
+name: clusters
 
-1. [Folium documentation](https://python-visualization.github.io/folium/)
-2. [Bubble map with Python and Folium](https://www.python-graph-gallery.com/313-bubble-map-with-folium)
-3. [The Land & Transport Singapore (LTSG) dataset](https://github.com/BlueSkyLT/siteselect_sg), source of the POI sample
+## Extension · What does a cluster count?
 
----
+After testing the Folium map, append this optional block to `build_map.py`. It reuses `stops` and saves a second map that groups nearby records at island scale.
 
-## Mini Exercise
+```python
+from folium.plugins import FastMarkerCluster
 
-Choose one urban dataset and sketch a web map design for it.
+overview = folium.Map(location=[1.35, 103.83], zoom_start=11)
+coords = [[point.y, point.x] for point in stops.geometry]
+FastMarkerCluster(coords).add_to(overview)
+overview.save("clusters.html")
+```
 
-Your design should specify:
-
-- the target user
-- the smallest and largest useful zoom levels
-- which layers appear at each scale
-- one identify query and one filter query
-- one risk of misinterpretation caused by scale or resolution
+Run `python build_map.py` again. With the [local server](#test-map) running, open `http://localhost:8000/clusters.html`. Click a numbered cluster and watch it split as you zoom in. Its label counts **records grouped at this zoom**. A heatmap would smooth their concentration across space. Bus frequency would require timetable data.
 
 ---
 
-## Key Takeaways
+name: devtools
 
-- Web-based spatial visualisation is not only about showing data, but about guiding exploration.
-- Scale, zoom, and resolution should determine what is visible and how it is symbolised.
-- Map-based query connects geometry, attributes, and user interaction.
-- A good beginner workflow is: clean data, export GeoJSON, design symbology, then add one interaction at a time.
---
+## What does F12 do?
 
-<xL>Continue exploring: </xL><button onclick="window.location.href='webapp.html'">Open Example Web Application</button>
+In Chrome, **F12** (Windows or Linux) or **Command + Option + I** (Mac) opens **Developer Tools**, a panel that shows how the browser builds a page. Try it on this slide.
 
-<xL>Back to course menu: </xL><button onclick="window.location.href='index.html'">Go Back to Menu</button>
+1. Right-click the heading and choose **Inspect**. In **Elements**, find the highlighted heading “What does F12 do?”
+2. Open **Network** and reload. Each row shows a file the browser requested. Find `webmap.html`, the slide deck itself, in the **Name** column.
+3. Click the **×** in the corner of Developer Tools to close the panel.
+
+**Respect the map publisher’s rules.** Before copying, sharing or scraping data (collecting records automatically), check the site’s terms of use and the dataset’s copyright and licence. Use the publisher’s approved download method and give the required credit. If permission is unclear, ask the publisher or use the course sample.
+
+???
+
+Right-clicking and choosing Inspect also works as an alternative to the keyboard shortcut. Demonstrate this on the projected slide, then give students a minute to find the heading and the file on their own screens. [Chrome DevTools guide](https://developer.chrome.com/docs/devtools/open)
+
+For example, finding a station file in Network tells you how the map loaded its points. Permission to reuse those points comes from the publisher’s terms or the rights holder. Show students where an actual publisher lists permitted uses and the credit it requires. [Singapore Open Data Licence](https://data.gov.sg/open-data-licence)
+
+---
+
+name: reverse
+
+## Study one design choice with AI
+
+Choose from [the election graphic](https://www.washingtonpost.com/elections/interactive/2024/2024-election-vote-map/), [Singapore Sketched](https://www.straitstimes.com/multimedia/graphics/2026/08/singapore-map-towns/index.html) or [The Pudding’s Happy Map](https://pudding.cool/2026/02/happy-map/). Choose one interaction you might adapt for the transit map.
+
+1. **Observe.** Capture the view before and after you scroll, select or zoom. Describe exactly what changed.
+2. **Inspect.** On the map’s own page, open Developer Tools as you did on the slide. In **Network**, reload and look for the files that draw the map. In **Elements**, inspect the map for a library name.
+3. **Interpret.** A `leaflet-container` element and a loaded Leaflet script support a library identification. An SVG path alone could have been created by many tools.
+
+???
+
+The Network panel’s image requests can reveal raster tiles. Some maps embed their features in the page, so the absence of a separate GeoJSON request is inconclusive.
+
+---
+
+## Ask for evidence, then rebuild one interaction
+
+```no-highlight
+Here are my descriptions of two map views and the names of the
+files I observed. What changes between the views?
+Which details support your explanation? What remains uncertain?
+Show how to reproduce that one interaction with my transit sample.
+```
+
+- Compare the explanation with the screenshots and the library documentation.
+- Try the suggested change on a copy of your map. Describe the result in one sentence, then repeat the [reader test](#reader-test) to check that the original interactions still work.
+- Credit the map that inspired the design. Use data and artwork you have permission to share and record where AI assisted.
+
+???
+
+Ask students to name one claim they could confirm and one that remains unresolved from the available evidence.
+
+---
+
+name: test-map
+
+## Open your finished map in a browser
+
+First check your `transit` folder. For **Leaflet**, it should contain `index.html`, `map.js` and `stops.geojson`. For **Folium**, look for the `index.html` created when you ran `build_map.py`.
+
+In the same terminal, run this command. It serves the files in the current folder to your own browser.
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Leave the terminal running and type `http://localhost:8000/` into your browser’s address bar. You should see Singapore streets, coloured points, and checkboxes for Bus and Rail.
+
+After a change, save your files and refresh the browser. For Folium, regenerate `index.html` first. Press **Ctrl+C** in the server terminal to stop it and enter another command.
+
+---
+
+name: reader-test
+
+## Test the map as a first-time reader
+
+Give a classmate the map and ask them to identify one rail station and then restore all stops. Watch which control they reach for.
+
+| Try this | Expected result |
+|---|---|
+| Open the island view | Streets and transit points appear. Bus and Rail are both available. |
+| Clear Bus, zoom in and click a rail point | Only the rail circles remain. Each popup shows the recorded name and “Rail”. Near Eunos in eastern Singapore, look for **Eunos · Rail**. |
+| Hide Rail as well, then restore both layers | The basemap stays visible throughout. The points return when you restore the layers. |
+
+If a check fails, use [the troubleshooting table](#troubleshoot). When it works, [start your assignment choropleth](#assignment-map) or try the optional [Folium clusters](#clusters) or [design study](#devtools).
+
+???
+
+Ask a partner to complete the task without coaching. Which control did they try first?
+
+---
+
+name: troubleshoot
+
+## Find where the map stopped working
+
+.webmap-table[
+
+| What you see | What to check |
+|---|---|
+| Python reports `ModuleNotFoundError` | Activate the environment used for the exercise. Run `python -m pip install` followed by the missing package name in that terminal, then rerun the script. |
+| Preparation reports `FileNotFoundError` | Check that the CSV and script are together in `transit`, the filename matches the code, and the terminal is open in that folder. |
+| The browser lists files or says “connection refused” | For a listing, check the folder being served and the spelling of `index.html`. For a refused connection, start the server and use the port printed in the terminal. |
+| You see streets but no points | Tick both layers. For Leaflet, open **Developer Tools → Network** and reload. A 404 beside `map.js` or `stops.geojson` means the browser could not find that file at the requested path. |
+| You see circles on a grey background | Zoom in once. If streets still fail to appear, check the internet connection and tile requests in **Network**. The background comes from a separate online service. |
+
+]
+
+[How to open Developer Tools](#devtools) · [Repeat the reader test](#reader-test)
+
+---
+
+name: assignment-map
+
+## Bring your assignment choropleth to the web
+
+Use Folium to turn your earlier [assignment map](assignment_sdp2.html#task) into an HTML map for your [Class 1 résumé site](index.html#practice_resume). A reader should see the same pattern and be able to point to an area to read its value.
+
+| Bring to class | What you will reuse |
+|---|---|
+| Your processed polygon GeoJSON | One boundary per area, its name and the rate, share or density you already mapped. |
+| Your finished map and its QGIS project or notebook | The indicator and units, exact class breaks, colours, no-data treatment, title and source credit. |
+| Access to your Class 1 GitHub repository | The same site where you published your résumé. |
+
+If your processed layer is still in a GeoPackage, right-click the **joined polygon layer** in QGIS → **Export → Save Features As…**, choose **GeoJSON** and **EPSG:4326**. Check that the calculated field is included.
+
+---
+
+## Set up your Folium choropleth
+
+1. Create a folder called `choropleth`. Put a copy of your polygon file there and name the copy `assignment.geojson`.
+2. Download the <a href="qgis_py/build_choropleth.ipynb" download="build_choropleth.ipynb">Folium starter notebook</a> into that folder. Open a terminal there, activate your [Python environment](#python-setup) and start JupyterLab with the commands below.
+
+```bash
+python -m pip install jupyterlab ipykernel geopandas pandas folium
+python -m jupyterlab
+```
+
+In JupyterLab, open `build_choropleth.ipynb` and select the Python 3 kernel if prompted. Click the first code cell and press **Shift+Enter**. Its output lists the fields and shows five rows. Find your area name and indicator before continuing.
+
+---
+
+## Match the settings to your original legend
+
+In the notebook’s **Match your original legend** section, replace the hawker-centre example with your own settings.
+
+.webmap-table[
+
+| Setting | What to enter |
+|---|---|
+| `NAME_FIELD`, `VALUE_FIELD` | The exact field names you just printed. Check one area’s value against your original. A share stored as 0.12 and a percentage stored as 12 need different breaks. |
+| `TITLE`, `MEASURE`, `CREDIT` | Your map title, indicator with units, dataset sources, years and author. These appear above the web map. |
+| `BREAKS`, `COLOURS` | Copy the minimum, each internal boundary and the maximum from the saved classification. Enter one colour per interval, from low to high. Four classes need five break values. |
+| `UPPER_INCLUSIVE`, `NO_DATA_COLOUR` | With breaks 0, 1, 2, `True` places exactly 1 in the first class and `False` places it in the second. Match your original rule and missing-data colour. |
+
+]
+
+Use the full-precision breaks recorded in your project or notebook. Rounded labels on the printed map can move a boundary value into the wrong class.
+
+---
+
+## How Folium draws your polygons
+
+In **Draw the polygons**, `map_areas` holds each boundary, name, value and class colour. The style function reads that colour for each polygon. The tooltip shows the name and value when a reader points at it.
+
+```python
+m = folium.Map(tiles="OpenStreetMap", control_scale=True, height="72%")
+layer = folium.GeoJson(
+    map_areas,
+    style_function=lambda feature: {
+        "fillColor": feature["properties"]["colour"], "fillOpacity": 0.85,
+        "color": "#555555", "weight": 1,
+    },
+    tooltip=folium.GeoJsonTooltip(fields=["area", "value"], aliases=["Area", escape(MEASURE)]),
+).add_to(m)
+m.fit_bounds(layer.get_bounds())
+```
+
+`fit_bounds` starts the map at your study area. The next cells add the legend and credits, then save the HTML. [Folium polygon examples](https://python-visualization.github.io/folium/latest/user_guide/geojson/geojson.html)
+
+---
+
+name: compare-choropleth
+
+## Generate the HTML and compare the maps
+
+Save the notebook and choose **Run → Run All Cells**. The last cell previews the map and saves `choropleth.html`. In a new terminal in the same folder, start a server.
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open `http://localhost:8000/choropleth.html` beside your original map. Hover over a polygon to read its name and value.
+
+1. Compare a low-value and a high-value area. Do their names, values, units and colours match the original?
+2. Check a class break, a zero and a missing value if present. Zero belongs in its numeric class. Missing values should read **No data**.
+3. If a colour differs, edit the notebook settings, rerun all cells and refresh the browser. [Publish the checked HTML](#ghpages).
+
+---
+
+name: ghpages
+
+## Publish on the GitHub Pages site you made in Class 1
+
+Open your **`your-username.github.io`** résumé repository. Use its existing publishing branch and folder. [Class 1 used the repository root](index.html#practice_resume).
+
+.left_half[
+
+1. Select **Add file → Upload files**. Choose `choropleth.html`. Your résumé keeps its homepage address.
+2. Select **Commit changes**. In **Actions**, wait for the Pages deployment to succeed.
+3. Visit your site at `/choropleth.html`. Test the legend and hover over a polygon.
+
+]
+
+.right_half[
+  <figure>
+    <img class="zoomable" src="imgs/git_page/deployment.jpg" width="100%" alt="GitHub Pages settings with branch deployment selected">
+    <figcaption>Settings → Pages shows your publishing branch and folder. <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">GitHub file upload guide</a></figcaption>
+  </figure>
+]
+
+---
+
+## Link to your choropleth from your résumé
+
+To help readers find the map, add a link in your résumé’s **Projects** section. In the Class 1 template you can put this Markdown in the project’s `description` in `_config.yml`, keeping the existing indentation.
+
+```markdown
+[Explore my interactive choropleth](./choropleth.html)
+```
+
+If you also have an HTML project page at the same level as the map, you can embed it there.
+
+```html
+<iframe src="./choropleth.html" title="Interactive assignment choropleth"
+        width="100%" height="500"></iframe>
+<a href="./choropleth.html">Open the full map</a>
+```
+
+Use your map’s actual title for the link and caption. Tell readers what each polygon represents, the unit of the indicator and the year of the data.
+
+---
+
+name: exercise
+
+## Share your published assignment choropleth
+
+Share the **live map address**. With the Class 1 setup, it will look like `https://your-username.github.io/choropleth.html`. Replace `your-username` with your GitHub username.
+
+1. Open the address in a private browser window. Check that the map loads, the legend includes units and the sources are visible.
+2. Ask a classmate to name one area in the highest occupied class and read its value. Compare their answer with your assignment map.
+3. If the link opens your résumé, add the filename to the address. For a 404, check the filename’s spelling and capitalisation, the [publishing folder and deployment](#ghpages).
+
+<button onclick="window.location.href='webapp.html'">Open Example Web Application</button>
+<button onclick="window.location.href='index.html'">Go Back to Menu</button>
 
 </textarea>
     <script src="src/template.js"></script>
@@ -858,8 +759,11 @@ Your design should specify:
         
     
             var tile_layer_9bdb4c03298b5de6dbf06c5e4684a512 = L.tileLayer(
-                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 20, "maxZoom": 20, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                    maxZoom: 19
+                }
             );
         
     
@@ -4505,7 +4409,7 @@ Your design should specify:
     
             var layer_control_5f6ee075682ed6c4c6963a07f5d6550e_layers = {
                 base_layers : {
-                    "cartodbpositron" : tile_layer_9bdb4c03298b5de6dbf06c5e4684a512,
+                    "OpenStreetMap" : tile_layer_9bdb4c03298b5de6dbf06c5e4684a512,
                 },
                 overlays :  {
                     "Line 3A Line" : feature_group_2061e79a06fd1e0e2f39563062651120,
@@ -4564,120 +4468,6 @@ Your design should specify:
     
             feature_group_8cd0d1a854d2e2135e29de81bdfd3736.addTo(map_944b1f557253398076a48e45ab22214c);
         
-    </script>
-    <script>
-  const svg = document.getElementById('diagram');
-  const legendItems = [...document.querySelectorAll('.leg-item')];
-  const modeBtns = [...document.querySelectorAll('.mode-btn')];
-  const components = [...svg.querySelectorAll('.component')];
-  const hint = document.getElementById('hint');
-  const codeTitle = document.getElementById('code-title');
-  const codeEl = document.getElementById('code');
-
-  const snippets = {
-    click: {title: 'Click to focus — CSS + JS', code:
-`<span class="c">/* dim everything, relight the active part */</span>
-<span class="sel">svg.focus-mode .component</span>        { <span class="k">opacity</span>: <span class="s">0.14</span>; }
-<span class="sel">svg.focus-mode .component.active</span> { <span class="k">opacity</span>: <span class="s">1</span>; }
-
-<span class="c">// on click, mark one component .active</span>
-<span class="k">function</span> focus(id) {
-  svg.classList.add(<span class="s">'focus-mode'</span>);
-  components.forEach(c =&gt; c.classList.remove(<span class="s">'active'</span>));
-  document.getElementById(id).classList.add(<span class="s">'active'</span>);
-}`},
-    hover: {title: 'Pure-CSS hover — zero JavaScript', code:
-`<span class="c">/* no JS at all — hover the svg dims all,</span>
-<span class="c">   hovering one part relights just that one */</span>
-<span class="sel">svg:hover .component</span>   { <span class="k">opacity</span>: <span class="s">0.14</span>; }
-<span class="sel">svg .component:hover</span>  { <span class="k">opacity</span>: <span class="s">1</span>; }`},
-    recede: {title: 'Recede — push dimmed parts back', code:
-`<span class="c">/* opacity alone reads flat; add a filter</span>
-<span class="c">   so unselected parts truly sink back */</span>
-<span class="sel">svg.focus-mode .component:not(.active)</span> {
-  <span class="k">opacity</span>: <span class="s">0.14</span>;
-  <span class="k">filter</span>: grayscale(1) blur(0.6px);
-}`},
-    glow: {title: 'Glow — lift the active part forward', code:
-`<span class="c">/* SVG has no z-index (paint = document order).</span>
-<span class="c">   A drop-shadow glow lifts the active part… */</span>
-<span class="sel">svg .component.active .glowable</span> {
-  <span class="k">filter</span>: drop-shadow(0 0 6px deeppink);
-}
-
-<span class="c">// …or re-append it so it paints last (on top):</span>
-el.parentNode.appendChild(el);`},
-    clear: {title: 'Clear — restore the whole diagram', code:
-`<span class="c">/* drop focus-mode and every part returns */</span>
-<span class="k">function</span> clear() {
-  svg.classList.remove(<span class="s">'focus-mode'</span>);
-  components.forEach(c =&gt; c.classList.remove(<span class="s">'active'</span>));
-}`}
-  };
-
-  let currentMode = 'click';
-
-  function setCode(mode) {
-    codeTitle.textContent = snippets[mode].title;
-    codeEl.innerHTML = snippets[mode].code;
-  }
-
-  function syncLegend() {
-    legendItems.forEach(li =>
-      li.classList.toggle('active', document.getElementById(li.dataset.target).classList.contains('active')));
-  }
-
-  function setMode(mode) {
-    if (mode === 'hover') {
-      svg.classList.remove('focus-mode', 'recede', 'glow');
-      svg.classList.add('hovermode');
-      components.forEach(c => c.classList.remove('active'));
-      hint.textContent = 'Now hover the diagram directly — no clicks, no JS. Move off to reset.';
-    } else if (mode === 'clear') {
-      svg.classList.remove('focus-mode', 'hovermode', 'recede', 'glow');
-      components.forEach(c => c.classList.remove('active'));
-      hint.textContent = 'Diagram fully restored. Pick a focus mode, then click a component.';
-    } else {
-      svg.classList.remove('hovermode');
-      svg.classList.add('focus-mode');
-      svg.classList.toggle('recede', mode === 'recede');
-      svg.classList.toggle('glow', mode === 'glow');
-      if (!svg.querySelector('.component.active')) components[0].classList.add('active');
-      hint.textContent = 'Click a component or a row. Hold Shift to spotlight several at once.';
-    }
-    currentMode = mode;
-    modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
-    setCode(mode);
-    syncLegend();
-  }
-
-  function focusComponent(id, additive) {
-    if (currentMode === 'hover') setMode('click');
-    svg.classList.add('focus-mode');
-    const target = document.getElementById(id);
-    if (!additive) components.forEach(c => c.classList.remove('active'));
-    if (additive && target.classList.contains('active')) {
-      target.classList.remove('active');
-    } else {
-      target.classList.add('active');
-      if (svg.classList.contains('glow')) target.parentNode.appendChild(target);
-    }
-    if (!svg.querySelector('.component.active')) target.classList.add('active');
-    syncLegend();
-  }
-
-  modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-  components.forEach(c => {
-    c.addEventListener('click', e => focusComponent(c.id, e.shiftKey));
-    c.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusComponent(c.id, e.shiftKey); }
-    });
-  });
-  legendItems.forEach(li =>
-    li.addEventListener('click', e => focusComponent(li.dataset.target, e.shiftKey)));
-
-  setMode('click');
-
     </script>
     <script>
       (function () {
